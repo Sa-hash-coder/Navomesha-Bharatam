@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alumni Network</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: #fff;
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 330px;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(12px);
+      padding: 20px;
+      overflow-y: auto;
+      border-right: 2px solid rgba(255,255,255,0.2);
+      animation: slideIn 1s ease;
+      z-index: 2;
+    }
+
+    .sidebar h2 {
+      text-align: center;
+      margin-bottom: 15px;
+      color: #87CEFA; /* light blue */
+      font-size: 20px;
+      letter-spacing: 1px;
+    }
+
+    /* Search Box */
+    .search-box {
+      margin: 15px 0;
+      text-align: center;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-size: 14px;
+      transition: 0.3s;
+      box-shadow: 0 0 8px rgba(135, 206, 250, 0.6);
+    }
+    .search-box input:focus {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(135, 206, 250, 0.9);
+    }
+
+    /* College List */
+    .college-list {
+      margin-top: 10px;
+      list-style: none;
+      padding: 0;
+    }
+    .college-list li {
+      background: rgba(255,255,255,0.1);
+      margin: 6px 0;
+      padding: 10px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 15px;
+    }
+    .college-list li:hover {
+      background: linear-gradient(45deg, #87CEFA, #00BFFF);
+      color: #000;
+      transform: translateX(8px) scale(1.05);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    /* Main Section */
+    .main {
+      flex: 1;
+      padding: 40px;
+      overflow-y: auto;
+      animation: fadeIn 1.2s ease;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Fixed Black Bold Title */
+    .main h1 {
+      font-size: 40px;
+      margin-bottom: 25px;
+      font-weight: bold;
+      color: #000; /* Black text */
+      text-shadow: none; /* remove glow */
+      animation: none;   /* remove animations */
+    }
+
+    .placeholder {
+      background: rgba(255,255,255,0.1);
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      font-size: 18px;
+      line-height: 1.6;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      transition: 0.3s;
+    }
+    .placeholder:hover {
+      transform: scale(1.02);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+
+    /* Bubble Background Animation */
+    .bubbles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .bubbles span {
+      position: absolute;
+      display: block;
+      width: 20px;
+      height: 20px;
+      background: rgba(135,206,250,0.6);
+      border-radius: 50%;
+      bottom: -50px;
+      animation: rise 15s infinite ease-in;
+    }
+    .bubbles span:nth-child(1) { left: 10%; width: 15px; height: 15px; animation-duration: 12s; }
+    .bubbles span:nth-child(2) { left: 30%; width: 25px; height: 25px; animation-duration: 18s; }
+    .bubbles span:nth-child(3) { left: 50%; width: 20px; height: 20px; animation-duration: 10s; }
+    .bubbles span:nth-child(4) { left: 70%; width: 30px; height: 30px; animation-duration: 20s; }
+    .bubbles span:nth-child(5) { left: 90%; width: 18px; height: 18px; animation-duration: 16s; }
+    .bubbles span:nth-child(6) { left: 25%; width: 22px; height: 22px; animation-duration: 14s; }
+    .bubbles span:nth-child(7) { left: 60%; width: 28px; height: 28px; animation-duration: 19s; }
+
+    @keyframes rise {
+      0% { transform: translateY(0) scale(1); opacity: 0.6; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-110vh) scale(0.5); opacity: 0; }
+    }
+
+    /* Animations */
+    @keyframes slideIn {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #87CEFA;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>filter Colleges</h2>
+
+    <!-- Search -->
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="🔍 Search your college...">
+    </div>
+
+    <!-- College List -->
+    <ul class="college-list" id="collegeList">
+      <li>IIT Madras</li>
+      <li>IIT Delhi</li>
+      <li>IIT Bombay</li>
+      <li>IIT Kanpur</li>
+      <li>IIT Roorkee</li>
+      <li>IIT Kharagpur</li>
+      <li>IIT Guwahati</li>
+      <li>IIT Hyderabad</li>
+      <li>NIT Trichy</li>
+      <li>Bennett university</li>
+      <li>NIT Surathkal</li>
+      <li>NIT Rourkela</li>
+      <li>Anna University</li>
+      <li>Jadavpur University</li>
+      <li>VIT Vellore</li>
+      <li>Amrita University</li>
+      <li>Jamia Millia Islamia</li>
+      <li>BIT Mesra</li>
+      <li>Delhi Technological University</li>
+      <li>SRM Institute of Science and Technology</li>
+      <li>Manipal Institute of Technology</li>
+      <!-- 👉 Add rest up to 100 -->
+    </ul>
+  </div>
+
+  <!-- Main content -->
+  <div class="main">
+    <!-- Floating bubbles background -->
+    <div class="bubbles">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <h1>🌟 Welcome to Alumni Network 🌟</h1>
+    <div class="placeholder">
+      <p>Here’s your space to connect with fellow alumni, discover old friends, and stay in touch with your college community.</p>
+      <p>Find your college easily from the left sidebar and join exciting activities coming soon!</p>
+      <p><strong>Future Features:</strong> Alumni events, job postings, mentorship programs, and much more 🚀</p>
+    </div>
+  </div>
+
+  <script>
+    // Search functionality
+    const searchInput = document.getElementById('searchInput');
+    const collegeList = document.getElementById('collegeList').getElementsByTagName('li');
+
+    searchInput.addEventListener('keyup', function() {
+      let filter = searchInput.value.toLowerCase();
+      for (let i = 0; i < collegeList.length; i++) {
+        let txtValue = collegeList[i].textContent || collegeList[i].innerText;
+        if (txtValue.toLowerCase().indexOf(filter) > -1) {
+          collegeList[i].style.display = "";
+        } else {
+          collegeList[i].style.display = "none";
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>
